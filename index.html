@@ -1,0 +1,252 @@
+!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Burger Hacker — Canteen Menu</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --accent:#ff6b35; /* orange */
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071020 0%, #0b1220 100%);color:#e6eef8;line-height:1.45}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff9a63);display:flex;align-items:center;justify-content:center;font-weight:800;color:#08101a;font-size:18px;box-shadow:0 6px 18px rgba(255,107,53,0.14)}
+    .brand h1{margin:0;font-size:20px}
+    nav{display:flex;gap:16px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a:hover{color:#fff;background:var(--glass)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:var(--radius);box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .hero h2{margin:0;font-size:32px}
+    .hero p{color:var(--muted);margin-top:12px}
+    .cta{display:inline-block;margin-top:16px;padding:12px 18px;border-radius:12px;background:var(--accent);color:#08101a;text-decoration:none;font-weight:700}
+
+    /* Quick info */
+    .info-grid{display:flex;gap:12px;margin-top:18px}
+    .info{background:var(--card);padding:12px;border-radius:12px;text-align:center;width:100%}
+    .info b{display:block;font-size:18px}
+    .info span{color:var(--muted);font-size:13px}
+
+    /* Menu */
+    .menu{margin-top:28px}
+    .menu h3{margin:0 0 12px 0}
+    .filters{display:flex;gap:8px;margin-bottom:10px}
+    .filters button{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .filters button.active{border-color:var(--accent);color:var(--accent);background:linear-gradient(180deg, rgba(255,107,53,0.06), transparent)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);padding:14px;border-radius:12px}
+    .card h4{margin:0 0 6px 0}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .price{margin-top:10px;font-weight:700}
+    .order{margin-top:10px;display:inline-block;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.03);color:var(--muted);text-decoration:none}
+
+    /* About & Contact */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+    .contact form{display:grid;gap:10px}
+    input[type=text],input[type=email],textarea{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef8}
+    button[type=submit]{padding:10px;border-radius:10px;border:none;background:var(--accent);font-weight:700;color:#08101a;cursor:pointer}
+
+    footer{margin-top:36px;padding:18px 0;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .split{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      nav{display:none}
+      header{align-items:flex-start}
+      .grid{grid-template-columns:1fr}
+      .logo{width:48px;height:48px;font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">BH</div>
+        <div>
+          <h1>Burger Hacker</h1>
+          <div style="color:var(--muted);font-size:13px;margin-top:4px">Tasty. Fast. Friendly.</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#" style="background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px">Order Now</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <h2>Welcome to <span style="color:var(--accent)">Burger Hacker</span></h2>
+          <p>Your friendly canteen for quick bites — juicy burgers, crispy fries, and shakes made to order. We focus on flavour, speed and a smile.</p>
+          <a class="cta" href="#menu">See Menu</a>
+
+          <div class="info-grid">
+            <div class="info">
+              <b>10–15</b>
+              <span>Minutes Avg. Prep</span>
+            </div>
+            <div class="info">
+              <b>4.7 ★</b>
+              <span>Customer Rating</span>
+            </div>
+            <div class="info">
+              <b>Open</b>
+              <span>9:00 — 20:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-radius:var(--radius);overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px">
+          <h3 style="margin-top:0">Today's Special</h3>
+          <div style="background:var(--card);padding:14px;border-radius:12px">
+            <h4 style="margin:0 0 8px 0">Smash Hacker Burger</h4>
+            <p style="margin:0 0 8px 0;color:var(--muted)">Double patty, melted cheddar, special BH sauce, crisp lettuce.</p>
+            <div style="font-weight:700">₹179</div>
+            <a class="order" href="#">Add to Cart</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="menu">
+        <h3>Menu</h3>
+        <div class="filters" aria-hidden="true">
+          <button class="active" data-filter="all">All</button>
+          <button data-filter="burger">Burgers</button>
+          <button data-filter="sides">Sides</button>
+          <button data-filter="drinks">Drinks</button>
+        </div>
+
+        <div class="grid" id="menuGrid">
+          <!-- Item 1 -->
+          <article class="card" data-category="burger">
+            <h4>Classic Hacker</h4>
+            <p>Single patty, lettuce, tomato, onion, secret sauce.</p>
+            <div class="price">₹129</div>
+            <a class="order" href="#">Order</a>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="card" data-category="burger">
+            <h4>Double Hacker</h4>
+            <p>Two patties, double cheese, caramelized onions.</p>
+            <div class="price">₹199</div>
+            <a class="order" href="#">Order</a>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="card" data-category="sides">
+            <h4>Crunchy Fries</h4>
+            <p>Skin-on fries, seasoned to perfection.</p>
+            <div class="price">₹79</div>
+            <a class="order" href="#">Order</a>
+          </article>
+
+          <!-- Item 4 -->
+          <article class="card" data-category="drinks">
+            <h4>Chocolate Shake</h4>
+            <p>Thick, creamy shake with whipped cream.</p>
+            <div class="price">₹119</div>
+            <a class="order" href="#">Order</a>
+          </article>
+
+          <!-- Item 5 -->
+          <article class="card" data-category="burger">
+            <h4>Spicy Hacker</h4>
+            <p>Chili sauce, jalapeños, pepper jack cheese.</p>
+            <div class="price">₹149</div>
+            <a class="order" href="#">Order</a>
+          </article>
+
+          <!-- Item 6 -->
+          <article class="card" data-category="sides">
+            <h4>Onion Rings</h4>
+            <p>Crispy beer-battered onion rings.</p>
+            <div class="price">₹89</div>
+            <a class="order" href="#">Order</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="split">
+        <div id="about">
+          <h3>About Burger Hacker</h3>
+          <p style="color:var(--muted)">Burger Hacker is a cosy canteen-style spot created for students and office-goers who want fast, tasty food without the fuss. We source fresh buns and patties daily and craft each order to deliver flavour and value.</p>
+          <ul style="color:var(--muted)">
+            <li>Fresh ingredients</li>
+            <li>Quick service</li>
+            <li>Pocket-friendly prices</li>
+          </ul>
+        </div>
+
+        <div id="contact" class="contact">
+          <h3>Contact & Feedback</h3>
+          <form onsubmit="event.preventDefault(); alert('Thanks! We\'ll get back to you.');">
+            <input type="text" placeholder="Your name" required />
+            <input type="email" placeholder="Your email" required />
+            <textarea rows="4" placeholder="Message"></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+
+          <div style="margin-top:12px;color:var(--muted);font-size:14px">
+            <div><strong>Address:</strong> Canteen Block, Campus Road</div>
+            <div><strong>Phone:</strong> +91 98765 43210</div>
+            <div><strong>Hours:</strong> 9:00 — 20:00</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      &copy; <span id="year"></span> Burger Hacker • Made with ❤️ for hungry minds
+    </footer>
+  </div>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // filters
+    const buttons = document.querySelectorAll('.filters button');
+    const items = document.querySelectorAll('#menuGrid .card');
+
+    buttons.forEach(b=> b.addEventListener('click', ()=>{
+      buttons.forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      const f = b.getAttribute('data-filter');
+      items.forEach(i=>{
+        if(f==='all' || i.dataset.category===f) i.style.display='block';
+        else i.style.display='none';
+      })
+    }));
+
+    // simple order button behaviour
+    document.querySelectorAll('.order').forEach(a=> a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const name = a.closest('.card')?.querySelector('h4')?.textContent || 'item';
+      alert(name + ' added to cart (demo)');
+    }));
+  </script>
+</body>
+</html>
